@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, My Favorite Referee! ⚽💖</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka for playful cute headings, Nunito for clean friendly body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --font-display: 'Fredoka', cursive, sans-serif;
+      --font-body: 'Nunito', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: linear-gradient(180deg, #fff5f7 0%, #fef9ec 45%, #ecfdf5 100%);
+      color: #2d3748;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: var(--font-display);
+    }
+
+    /* Subtle football pitch line background pattern */
+    .pitch-bg {
+      background-image: 
+        radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.08) 0%, rgba(16, 185, 129, 0.08) 12%, transparent 12.5%),
+        linear-gradient(to right, rgba(16, 185, 129, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(16, 185, 129, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
+    }
+
+    /* Cute bouncing & floating animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+    }
+    .animate-float {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+
+    @keyframes pulseGentle {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    .animate-pulse-gentle {
+      animation: pulseGentle 2.5s ease-in-out infinite;
+    }
+
+    @keyframes whistleShake {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-14deg); }
+      40% { transform: rotate(12deg); }
+      60% { transform: rotate(-10deg); }
+      80% { transform: rotate(8deg); }
+    }
+    .whistle-active {
+      animation: whistleShake 0.45s ease-in-out;
+    }
+
+    /* Golden shimmer effect for the 2027 FIFA/AFC Badge */
+    @keyframes goldShimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    .gold-badge-shimmer {
+      background: linear-gradient(
+        120deg,
+        #f59e0b 0%,
+        #fbbf24 25%,
+        #fef08a 50%,
+        #f59e0b 75%,
+        #d97706 100%
+      );
+      background-size: 200% auto;
+      animation: goldShimmer 3.5s linear infinite;
+    }
+
+    /* 3D Flip Card Styles for Referee Cards & Badge */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 1.5rem;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Floating ambient background particles */
+    .floating-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.45;
+      animation: riseUp linear infinite;
+    }
+
+    @keyframes riseUp {
+      0% {
+        transform: translateY(105vh) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.5;
+      }
+      85% {
+        opacity: 0.5;
+      }
+      100% {
+        transform: translateY(-10vh) rotate(360deg) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    /* Confetti canvas overlay */
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+  </style>
+</head>
+<body class="pitch-bg min-h-screen relative selection:bg-pink-200 selection:text-pink-900">
+
+  <!-- Full-screen Confetti & Hearts Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Ambient Floating Icons Container -->
+  <div id="ambient-particles" aria-hidden="true"></div>
+
+  <!-- Top Mini Navbar -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-white/75 border-b border-pink-100 shadow-sm">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="text-2xl">⚽</span>
+        <span class="font-display font-bold text-pink-600 text-lg tracking-wide">Ref. Birthday Edition</span>
+      </div>
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span class="hidden sm:inline-flex items-center gap-1 text-xs font-bold bg-amber-100 text-amber-800 px-3 py-1 rounded-full border border-amber-300">
+          🏆 Road to FIFA / AFC 2027
+        </span>
+        <button 
+          onclick="triggerWhistleCelebration()" 
+          class="bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 active:scale-95 text-white font-display font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-full shadow-md transition cursor-pointer flex items-center gap-1.5"
+        >
+          <span>📣</span> Blow Whistle!
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Wrapper -->
+  <main class="relative z-10 max-w-4xl mx-auto px-4 pt-6 pb-20 space-y-14 sm:space-y-20">
+
+    <!-- 1. HERO SECTION -->
+    <section class="text-center pt-4 sm:pt-8">
+      <div class="inline-flex items-center gap-2 bg-white/90 border border-pink-200 shadow-sm px-4 py-1.5 rounded-full text-pink-600 font-bold text-xs sm:text-sm mb-5 animate-bounce">
+        <span>🎂</span>
+        <span>OFFICIAL MATCHDAY: YOUR BIRTHDAY!</span>
+        <span>💖</span>
+      </div>
+
+      <h1 class="text-4xl sm:text-6xl font-bold text-gray-800 leading-tight mb-4">
+        Happy Birthday, <br class="sm:hidden" />
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500">
+          My Favorite Referee!
+        </span>
+      </h1>
+
+      <p class="max-w-xl mx-auto text-gray-600 text-base sm:text-lg leading-relaxed mb-8 px-2">
+        To the strongest, prettiest, and most inspiring woman on and off the pitch. Today the whole stadium cheers for <strong class="text-pink-600">YOU</strong>!
+      </p>
+
+      <!-- Cute Animated SVG Chibi Female Referee Character -->
+      <div class="relative max-w-xs sm:max-w-sm mx-auto mb-8">
+        <div id="chibi-container" class="animate-float bg-white/85 backdrop-blur-sm rounded-3xl p-6 shadow-xl border-2 border-pink-100 relative overflow-hidden">
+          <!-- Decorative corner pitch arcs -->
+          <div class="absolute -top-6 -left-6 w-16 h-16 rounded-full border-4 border-emerald-200/60"></div>
+          <div class="absolute -bottom-6 -right-6 w-16 h-16 rounded-full border-4 border-emerald-200/60"></div>
+
+          <!-- Custom Cute Female Referee SVG -->
+          <svg id="referee-svg" viewBox="0 0 260 250" class="w-56 h-56 sm:w-64 sm:h-64 mx-auto drop-shadow-md" xmlns="http://www.w3.org/2000/svg">
+            <!-- Soft Aura Circle -->
+            <circle cx="130" cy="130" r="105" fill="#fdf2f8" />
+            <circle cx="130" cy="130" r="92" fill="none" stroke="#fbcfe8" stroke-width="2" stroke-dasharray="6 6" />
+
+            <!-- Ponytail Hair (Back) -->
+            <path d="M168 78 Q210 65 205 112 Q200 138 175 125 Z" fill="#3b2f2f" />
+            <!-- Cute Pink Hair Scrunchie -->
+            <circle cx="174" cy="86" r="8" fill="#f43f5e" />
+
+            <!-- Referee Jersey (Cute Pastel Pink & Charcoal Stripes or Classic Pro Referee Kit with Pink Accent) -->
+            <path d="M78 165 C78 142, 182 142, 182 165 L192 225 L68 225 Z" fill="#1f2937" />
+            <!-- Jersey Vertical Stripes -->
+            <rect x="96" y="150" width="8" height="75" fill="#374151" rx="2" />
+            <rect x="126" y="148" width="8" height="77" fill="#374151" rx="2" />
+            <rect x="156" y="150" width="8" height="75" fill="#374151" rx="2" />
+            <!-- Pink Collar -->
+            <path d="M112 147 L130 166 L148 147 Z" fill="#f472b6" />
+            <!-- Golden FIFA/AFC 2027 Chest Pocket Badge -->
+            <path d="M144 170 L162 170 L162 186 Q153 194 144 186 Z" fill="#fbbf24" stroke="#ffffff" stroke-width="1.5" />
+            <text x="153" y="182" font-size="6.5" font-weight="bold" fill="#78350f" text-anchor="middle" font-family="sans-serif">2027</text>
+
+            <!-- Neck -->
+            <rect x="121" y="132" width="18" height="20" rx="8" fill="#fde6d8" />
+
+            <!-- Head -->
+            <circle cx="130" cy="96" r="44" fill="#fde6d8" />
+
+            <!-- Front Hair & Bangs -->
+            <path d="M86 92 C86 52, 174 52, 174 92 C168 72, 148 68, 130 76 C112 68, 94 74, 86 92 Z" fill="#3b2f2f" />
+            <!-- Cute Side Hair Strands -->
+            <path d="M86 90 Q82 115 92 126" stroke="#3b2f2f" stroke-width="6" stroke-linecap="round" fill="none" />
+            <path d="M174 90 Q178 115 168 126" stroke="#3b2f2f" stroke-width="6" stroke-linecap="round" fill="none" />
+
+            <!-- Cute Rosy Cheeks -->
+            <ellipse cx="104" cy="107" rx="7" ry="4.5" fill="#fda4af" opacity="0.75" />
+            <ellipse cx="156" cy="107" rx="7" ry="4.5" fill="#fda4af" opacity="0.75" />
+
+            <!-- Happy Sparkling Eyes -->
+            <circle cx="112" cy="96" r="5.5" fill="#1f2937" />
+            <circle cx="110.5" cy="94" r="2" fill="#ffffff" />
+            <circle cx="148" cy="96" r="5.5" fill="#1f2937" />
+            <circle cx="146.5" cy="94" r="2" fill="#ffffff" />
+
+            <!-- Cute Eyebrows -->
+            <path d="M105 86 Q112 82 118 86" stroke="#3b2f2f" stroke-width="2.2" stroke-linecap="round" fill="none" />
+            <path d="M142 86 Q148 82 155 86" stroke="#3b2f2f" stroke-width="2.2" stroke-linecap="round" fill="none" />
+
+            <!-- Sweet Smile -->
+            <path d="M123 111 Q130 118 137 111" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round" fill="none" />
+
+            <!-- Left Arm Holding Up a Yellow/Pink Heart Card -->
+            <path d="M78 168 Q52 155 56 128" stroke="#1f2937" stroke-width="15" stroke-linecap="round" fill="none" />
+            <circle cx="56" cy="126" r="8" fill="#fde6d8" />
+            <!-- Cute Raised Card -->
+            <g transform="rotate(-12 52 105)">
+              <rect x="38" y="84" width="26" height="36" rx="4" fill="#facc15" stroke="#eab308" stroke-width="2" />
+              <text x="51" y="106" font-size="13" text-anchor="middle">💖</text>
+            </g>
+
+            <!-- Right Arm Holding Silver/Gold Whistle -->
+            <path d="M182 168 Q205 158 196 135" stroke="#1f2937" stroke-width="15" stroke-linecap="round" fill="none" />
+            <circle cx="195" cy="133" r="8" fill="#fde6d8" />
+            <!-- Whistle Lanyard -->
+            <path d="M130 156 Q165 162 190 132" stroke="#f43f5e" stroke-width="2.5" fill="none" />
+            <!-- Whistle Icon -->
+            <g id="whistle-graphic" transform="translate(184, 118)">
+              <rect x="0" y="4" width="16" height="9" rx="4" fill="#94a3b8" />
+              <circle cx="15" cy="9" r="7" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5" />
+              <circle cx="15" cy="9" r="2.5" fill="#475569" />
+            </g>
+
+            <!-- Floating Mini Notes / Hearts near Whistle -->
+            <text x="208" y="104" font-size="14" class="animate-pulse">🎵</text>
+            <text x="216" y="122" font-size="13" class="animate-bounce">💕</text>
+            <text x="42" y="68" font-size="15">✨</text>
+          </svg>
+
+          <!-- Interactive Whistle CTA Button -->
+          <button
+            onclick="triggerWhistleCelebration()"
+            class="mt-2 w-full sm:w-auto bg-gradient-to-r from-amber-400 via-pink-500 to-rose-500 hover:brightness-105 active:scale-95 text-white font-display font-bold text-base sm:text-lg px-7 py-3.5 rounded-2xl shadow-lg shadow-pink-200 transition transform flex items-center justify-center gap-2 mx-auto cursor-pointer"
+          >
+            <span class="text-xl">📣</span>
+            <span>Tap to Blow the Birthday Whistle!</span>
+          </button>
+          <p class="text-xs text-gray-400 mt-2">Turn on sound for a cute referee whistle & confetti!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. OFFICIAL MATCH REPORT (LOVE & BIRTHDAY LETTER) -->
+    <section class="max-w-2xl mx-auto">
+      <div class="bg-white rounded-3xl shadow-xl border-2 border-emerald-200 overflow-hidden">
+        <!-- Match Report Header -->
+        <div class="bg-gradient-to-r from-emerald-600 to-teal-600 px-6 py-4 text-white flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="text-2xl">📋</span>
+            <div>
+              <h2 class="font-display font-bold text-xl sm:text-2xl tracking-wide">Official Match Report</h2>
+              <p class="text-emerald-100 text-xs font-semibold uppercase tracking-wider">Love League • Final Whistle Edition</p>
+            </div>
+          </div>
+          <span class="bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold">
+            90' + ∞
+          </span>
+        </div>
+
+        <!-- Match Stats Grid -->
+        <div class="p-6 sm:p-8 space-y-6">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+            <div class="bg-pink-50 border border-pink-100 rounded-2xl p-3">
+              <div class="text-xs font-bold text-pink-400 uppercase">Scoreline</div>
+              <div class="font-display font-bold text-xl text-pink-600 mt-0.5">100 - 0</div>
+              <div class="text-[11px] text-gray-500">Beauty & Grace</div>
+            </div>
+            <div class="bg-amber-50 border border-amber-100 rounded-2xl p-3">
+              <div class="text-xs font-bold text-amber-500 uppercase">Yellow Cards</div>
+              <div class="font-display font-bold text-xl text-amber-600 mt-0.5">0</div>
+              <div class="text-[11px] text-gray-500">Pure Perfection</div>
+            </div>
+            <div class="bg-rose-50 border border-rose-100 rounded-2xl p-3">
+              <div class="text-xs font-bold text-rose-400 uppercase">Red Cards</div>
+              <div class="font-display font-bold text-xl text-rose-600 mt-0.5">0</div>
+              <div class="text-[11px] text-gray-500">Zero Flaws</div>
+            </div>
+            <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-3">
+              <div class="text-xs font-bold text-emerald-500 uppercase">Extra Time</div>
+              <div class="font-display font-bold text-xl text-emerald-600 mt-0.5">Forever</div>
+              <div class="text-[11px] text-gray-500">You & Me</div>
+            </div>
+          </div>
+
+          <!-- Romantic Message Body -->
+          <div class="bg-amber-50/50 border border-amber-100 rounded-2xl p-5 sm:p-6 space-y-4 text-gray-700 leading-relaxed text-sm sm:text-base">
+            <p class="font-display font-semibold text-lg text-pink-600">
+              My Dearest Wife & Queen of the Pitch, 💖
+            </p>
+            <p>
+              Happy Birthday, sayang! Watching you chase your dreams on the football field with so much courage, discipline, and passion makes me the proudest husband in the world. Every sprint, every fitness test, and every match you officiate brings you one step closer to greatness.
+            </p>
+            <p>
+              As you work hard toward your <strong class="text-amber-700 bg-amber-100 px-1.5 py-0.5 rounded">FIFA & AFC Referee License</strong>, my biggest birthday wish for you is that <strong class="text-emerald-700">2027</strong> becomes the year your dream comes true—when you proudly wear that international FIFA / AFC badge on your chest!
+            </p>
+            <p>
+              No matter what stadium you step into, remember I will always be your #1 fan in the stands, cheering the loudest for you. I love you endlessly!
+            </p>
+            <div class="pt-2 flex items-center justify-between border-t border-amber-200/60 text-xs sm:text-sm font-bold text-gray-500">
+              <span>Signed: Your #1 Supporter ❤️</span>
+              <span>VAR Status: 100% Loved</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ROAD TO FIFA / AFC 2027 (INTERACTIVE GOLDEN BADGE + MILESTONES) -->
+    <section class="max-w-3xl mx-auto">
+      <div class="text-center mb-8">
+        <span class="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-3.5 py-1 rounded-full uppercase tracking-wider mb-2">
+          ✨ Birthday Manifestation & Dream ✨
+        </span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-gray-800">
+          Road to <span class="text-amber-500">FIFA / AFC 2027</span>
+        </h2>
+        <p class="text-gray-600 text-sm sm:text-base mt-2">
+          Tap the golden referee badge below to flip it & seal our 2027 wish!
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+        <!-- Interactive 3D Flippable 2027 Golden FIFA/AFC Referee Badge -->
+        <div class="perspective-1000 h-80 w-full max-w-xs mx-auto cursor-pointer" onclick="toggleBadgeFlip(this)">
+          <div id="badge-card-inner" class="flip-card-inner shadow-2xl rounded-3xl">
+            
+            <!-- FRONT OF BADGE -->
+            <div class="flip-card-front gold-badge-shimmer p-6 flex flex-col items-center justify-between text-amber-950 border-4 border-yellow-200 relative overflow-hidden">
+              <div class="w-full flex justify-between items-center text-xs font-extrabold uppercase tracking-widest opacity-80">
+                <span>AFC • FIFA</span>
+                <span>OFFICIAL</span>
+              </div>
+
+              <!-- Shield SVG Graphic -->
+              <div class="my-2 relative">
+                <svg viewBox="0 0 140 160" class="w-36 h-40 drop-shadow-lg">
+                  <path d="M20 15 L120 15 L120 85 Q120 132 70 150 Q20 132 20 85 Z" fill="#1e293b" stroke="#fef08a" stroke-width="5" />
+                  <path d="M28 23 L112 23 L112 83 Q112 123 70 139 Q28 123 28 83 Z" fill="none" stroke="#f59e0b" stroke-width="2" />
+                  <!-- Globe / Football Lines inside Shield -->
+                  <circle cx="70" cy="66" r="24" fill="none" stroke="#fbbf24" stroke-width="2" />
+                  <ellipse cx="70" cy="66" rx="11" ry="24" fill="none" stroke="#fbbf24" stroke-width="1.5" />
+                  <line x1="46" y1="66" x2="94" y2="66" stroke="#fbbf24" stroke-width="1.5" />
+                  <text x="70" y="106" font-size="13" font-weight="900" fill="#fef08a" text-anchor="middle" font-family="sans-serif" letter-spacing="1">REFEREE</text>
+                  <text x="70" y="124" font-size="16" font-weight="900" fill="#fbbf24" text-anchor="middle" font-family="sans-serif" letter-spacing="1.5">2027</text>
+                </svg>
+              </div>
+
+              <div class="text-center">
+                <p class="font-display font-bold text-base uppercase tracking-wide">Future International Ref</p>
+                <p class="text-xs font-bold opacity-80 mt-0.5">👆 Tap to inspect back of badge</p>
+              </div>
+            </div>
+
+            <!-- BACK OF BADGE -->
+            <div class="flip-card-back bg-gradient-to-br from-slate-900 via-slate-800 to-amber-950 text-amber-100 p-6 flex flex-col items-center justify-center text-center border-4 border-amber-400">
+              <span class="text-4xl mb-3">🏆</span>
+              <h3 class="font-display font-bold text-xl text-amber-300 mb-2">
+                2027 Official Wish Sealed!
+              </h3>
+              <p class="text-sm text-amber-100/90 leading-relaxed mb-4">
+                "May every early morning run, every rulebook study session, and every match lead you straight onto the international AFC & FIFA stage in 2027!"
+              </p>
+              <span class="inline-block bg-amber-400 text-amber-950 font-bold text-xs px-4 py-1.5 rounded-full">
+                ✨ Claimed & Manifested ✨
+              </span>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Milestone Timeline -->
+        <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-6 shadow-lg border border-amber-200 space-y-5">
+          <h3 class="font-display font-bold text-xl text-gray-800 flex items-center gap-2">
+            <span>🗺️</span> Championship Career Roadmap
+          </h3>
+
+          <div class="space-y-4 relative before:absolute before:left-4 before:top-2 before:bottom-2 before:w-0.5 before:bg-amber-200">
+            <!-- Step 1 -->
+            <div class="relative pl-10">
+              <span class="absolute left-1.5 top-1 w-5 h-5 rounded-full bg-emerald-500 text-white text-xs flex items-center justify-center font-bold shadow">✓</span>
+              <h4 class="font-bold text-gray-800 text-sm sm:text-base">Dedication & Hard Work</h4>
+              <p class="text-xs sm:text-sm text-gray-500">Mastering every law of the game, fitness tests, and leading matches with confidence.</p>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="relative pl-10">
+              <span class="absolute left-1.5 top-1 w-5 h-5 rounded-full bg-pink-500 text-white text-xs flex items-center justify-center font-bold shadow animate-pulse">🎂</span>
+              <h4 class="font-bold text-pink-600 text-sm sm:text-base">Today: Celebrating You!</h4>
+              <p class="text-xs sm:text-sm text-gray-500">Recharging with love, cake, and endless support from your husband.</p>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="relative pl-10">
+              <span class="absolute left-1.5 top-1 w-5 h-5 rounded-full bg-amber-400 text-amber-950 text-xs flex items-center justify-center font-bold shadow">★</span>
+              <h4 class="font-bold text-amber-700 text-sm sm:text-base">2027: FIFA / AFC Badge Unlocked!</h4>
+              <p class="text-xs sm:text-sm text-gray-500">Stepping onto the international pitch as an official FIFA / AFC Referee!</p>
+            </div>
+          </div>
+
+          <button
+            onclick="manifest2027Wish()"
+            class="w-full bg-amber-400 hover:bg-amber-500 active:scale-95 text-amber-950 font-display font-bold py-3 px-4 rounded-2xl shadow-md transition flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span>🌟</span> Send Extra Luck for 2027!
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE "REF'S DECISION CARDS" MINI-GAME -->
+    <section class="max-w-3xl mx-auto">
+      <div class="text-center mb-8">
+        <span class="inline-block bg-pink-100 text-pink-700 text-xs font-bold px-3.5 py-1 rounded-full uppercase tracking-wider mb-2">
+          🃏 Interactive Mini-Game
+        </span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-gray-800">
+          Tap a Card to Make the Call!
+        </h2>
+        <p class="text-gray-600 text-sm sm:text-base mt-1">
+          Every referee carries cards in her pocket—tap each one to reveal your birthday perks!
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+        
+        <!-- YELLOW CARD -->
+        <div class="flip-card perspective-1000 h-64 cursor-pointer" onclick="flipDecisionCard(this)">
+          <div class="flip-card-inner shadow-lg rounded-3xl">
+            <!-- Front -->
+            <div class="flip-card-front bg-gradient-to-b from-yellow-300 to-amber-400 border-4 border-yellow-200 p-6 flex flex-col items-center justify-center text-amber-950">
+              <div class="w-16 h-24 bg-yellow-400 border-2 border-amber-600/30 rounded-xl shadow-inner mb-3 flex items-center justify-center text-3xl">
+                🟨
+              </div>
+              <h3 class="font-display font-bold text-xl">Yellow Card</h3>
+              <p class="text-xs font-bold opacity-75 mt-1">Tap to reveal ruling</p>
+            </div>
+            <!-- Back -->
+            <div class="flip-card-back bg-white border-4 border-yellow-400 p-5 flex flex-col items-center justify-center text-center">
+              <span class="text-3xl mb-2">⚠️💖</span>
+              <h4 class="font-display font-bold text-amber-600 text-lg mb-1">Official Caution!</h4>
+              <p class="text-sm text-gray-600 leading-snug">
+                Booked for being <strong>dangerously cute</strong> on and off the football field! Penalty: Unlimited forehead kisses today.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- RED CARD -->
+        <div class="flip-card perspective-1000 h-64 cursor-pointer" onclick="flipDecisionCard(this)">
+          <div class="flip-card-inner shadow-lg rounded-3xl">
+            <!-- Front -->
+            <div class="flip-card-front bg-gradient-to-b from-rose-500 to-red-600 border-4 border-rose-300 p-6 flex flex-col items-center justify-center text-white">
+              <div class="w-16 h-24 bg-red-500 border-2 border-white/30 rounded-xl shadow-inner mb-3 flex items-center justify-center text-3xl">
+                🟥
+              </div>
+              <h3 class="font-display font-bold text-xl">Red Card</h3>
+              <p class="text-xs font-bold opacity-85 mt-1">Tap to reveal ruling</p>
+            </div>
+            <!-- Back -->
+            <div class="flip-card-back bg-white border-4 border-rose-500 p-5 flex flex-col items-center justify-center text-center">
+              <span class="text-3xl mb-2">🍽️🕯️</span>
+              <h4 class="font-display font-bold text-rose-600 text-lg mb-1">Sent Off...</h4>
+              <p class="text-sm text-gray-600 leading-snug">
+                You are officially sent off the pitch—straight to a <strong>romantic birthday dinner date</strong> & dessert of your choice!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SPECIAL PINK/GOLD VAR BIRTHDAY CARD -->
+        <div class="flip-card perspective-1000 h-64 cursor-pointer" onclick="flipDecisionCard(this)">
+          <div class="flip-card-inner shadow-lg rounded-3xl">
+            <!-- Front -->
+            <div class="flip-card-front bg-gradient-to-br from-pink-400 via-purple-400 to-amber-300 border-4 border-pink-200 p-6 flex flex-col items-center justify-center text-white">
+              <div class="w-16 h-24 bg-white/25 backdrop-blur-sm border-2 border-white/50 rounded-xl shadow-inner mb-3 flex items-center justify-center text-3xl">
+                📺✨
+              </div>
+              <h3 class="font-display font-bold text-xl">VAR Check</h3>
+              <p class="text-xs font-bold opacity-90 mt-1">Tap to review decision</p>
+            </div>
+            <!-- Back -->
+            <div class="flip-card-back bg-white border-4 border-pink-400 p-5 flex flex-col items-center justify-center text-center">
+              <span class="text-3xl mb-2">🏆👑</span>
+              <h4 class="font-display font-bold text-pink-600 text-lg mb-1">Decision Confirmed!</h4>
+              <p class="text-sm text-gray-600 leading-snug">
+                VAR confirms: <strong>Best Wife in the World</strong> & future <strong>FIFA / AFC Referee 2027</strong>! No offside, 100% pure talent!
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 5. FOOTER & GRAND FINALE CELEBRATION -->
+    <footer class="text-center pt-6 pb-8">
+      <div class="bg-white/90 backdrop-blur-md rounded-3xl p-8 shadow-xl border border-pink-100 max-w-xl mx-auto">
+        <div class="text-4xl mb-3">🎂⚽🏆</div>
+        <h3 class="font-display font-bold text-2xl sm:text-3xl text-gray-800 mb-2">
+          Here's to You & 2027!
+        </h3>
+        <p class="text-gray-600 text-sm sm:text-base mb-6">
+          May this new year of your life bring joy, good health, injury-free matches, and your shiny FIFA / AFC badge in 2027.
+        </p>
+        <button
+          onclick="grandFinaleCelebration()"
+          class="bg-gradient-to-r from-emerald-500 via-teal-500 to-pink-500 hover:brightness-105 active:scale-95 text-white font-display font-bold text-base sm:text-lg px-8 py-4 rounded-2xl shadow-lg transition transform cursor-pointer inline-flex items-center gap-2"
+        >
+          <span>🎉</span> Make a Wish & Celebrate! <span>💖</span>
+        </button>
+        <p class="text-xs text-gray-400 mt-6">
+          Made with ❤️ exclusively for my favorite referee
+        </p>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Toast Notification Box (No alert() used!) -->
+  <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform translate-y-4">
+    <div id="toast-message" class="bg-gray-900/90 backdrop-blur-md text-white font-display font-medium text-sm sm:text-base px-5 py-3 rounded-full shadow-2xl border border-pink-400/40 flex items-center gap-2 whitespace-nowrap">
+      <span>📣</span>
+      <span>Tweet-tweeeet! Happy Birthday!</span>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * 1. WEB AUDIO API SYNTHESIZER
+     * Generates a realistic, cute referee pea-whistle trill sound and celebratory chimes
+     * without requiring any external MP3/WAV files (100% reliable on deployment).
+     */
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playRefereeWhistleSound() {
+      try {
+        const ctx = getAudioContext();
+        const now = ctx.currentTime;
+
+        // Primary high-pitched whistle oscillator
+        const osc = ctx.createOscillator();
+        const gainNode = ctx.createGain();
+
+        // Pea-whistle rapid amplitude modulation (trill effect)
+        const trillOsc = ctx.createOscillator();
+        const trillGain = ctx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(2850, now);
+        osc.frequency.linearRampToValueAtTime(3100, now + 0.08);
+        osc.frequency.setValueAtTime(3050, now + 0.45);
+        osc.frequency.exponentialRampToValueAtTime(2600, now + 0.65);
+
+        // 42Hz modulation creates the classic referee whistle "pea" flutter
+        trillOsc.type = 'sine';
+        trillOsc.frequency.setValueAtTime(42, now);
+        trillGain.gain.setValueAtTime(0.25, now);
+
+        trillOsc.connect(trillGain);
+        trillGain.connect(gainNode.gain);
+
+        gainNode.gain.setValueAtTime(0.01, now);
+        gainNode.gain.linearRampToValueAtTime(0.28, now + 0.05);
+        gainNode.gain.setValueAtTime(0.28, now + 0.45);
+        gainNode.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+
+        osc.connect(gainNode);
+        gainNode.connect(ctx.destination);
+
+        osc.start(now);
+        trillOsc.start(now);
+        osc.stop(now + 0.66);
+        trillOsc.stop(now + 0.66);
+      } catch (err) {
+        // Fallback silently if browser blocks audio before gesture
+        console.warn('Audio playback skipped:', err);
+      }
+    }
+
+    function playSparkleChime() {
+      try {
+        const ctx = getAudioContext();
+        const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const startTime = ctx.currentTime + idx * 0.08;
+
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, startTime);
+
+          gain.gain.setValueAtTime(0.001, startTime);
+          gain.gain.linearRampToValueAtTime(0.15, startTime + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.45);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+
+          osc.start(startTime);
+          osc.stop(startTime + 0.46);
+        });
+      } catch (err) {
+        console.warn('Chime skipped:', err);
+      }
+    }
+
+    /**
+     * 2. CONFETTI & FLOATING HEARTS CANVAS ENGINE
+     */
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let animationFrameId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const shapes = ['circle', 'rect', 'heart', 'star'];
+    const colors = ['#f43f5e', '#ec4899', '#fbbf24', '#10b981', '#60a5fa', '#a855f7'];
+
+    function spawnConfettiBurst(originX, originY, count = 65) {
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 4 + Math.random() * 9;
+        particles.push({
+          x: originX,
+          y: originY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 4,
+          size: 6 + Math.random() * 7,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          shape: shapes[Math.floor(Math.random() * shapes.length)],
+          rotation: Math.random() * 360,
+          rotationSpeed: (Math.random() - 0.5) * 10,
+          gravity: 0.22,
+          drag: 0.98,
+          alpha: 1
+        });
+      }
+      if (!animationFrameId) {
+        animateConfetti();
+      }
+    }
+
+    function drawHeart(ctx, x, y, size) {
+      ctx.beginPath();
+      const topCurveHeight = size * 0.3;
+      ctx.moveTo(x, y + topCurveHeight);
+      ctx.bezierCurveTo(x, y, x - size / 2, y, x - size / 2, y + topCurveHeight);
+      ctx.bezierCurveTo(x - size / 2, y + (size + topCurveHeight) / 2, x, y + (size + topCurveHeight) / 1.2, x, y + size);
+      ctx.bezierCurveTo(x, y + (size + topCurveHeight) / 1.2, x + size / 2, y + (size + topCurveHeight) / 2, x + size / 2, y + topCurveHeight);
+      ctx.bezierCurveTo(x + size / 2, y, x, y, x, y + topCurveHeight);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.vx *= p.drag;
+        p.vy *= p.drag;
+        p.vy += p.gravity;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rotation += p.rotationSpeed;
+        p.alpha -= 0.011;
+
+        if (p.alpha <= 0 || p.y > canvas.height + 30) {
+          particles.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+
+        if (p.shape === 'circle') {
+          ctx.beginPath();
+          ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (p.shape === 'rect') {
+          ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+        } else if (p.shape === 'heart') {
+          drawHeart(ctx, 0, -p.size / 2, p.size * 1.2);
+        } else {
+          // Star/diamond sparkle
+          ctx.beginPath();
+          ctx.moveTo(0, -p.size * 0.7);
+          ctx.lineTo(p.size * 0.4, 0);
+          ctx.lineTo(0, p.size * 0.7);
+          ctx.lineTo(-p.size * 0.4, 0);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        ctx.restore();
+      }
+
+      if (particles.length > 0) {
+        animationFrameId = requestAnimationFrame(animateConfetti);
+      } else {
+        animationFrameId = null;
+      }
+    }
+
+    /**
+     * 3. TOAST NOTIFICATION HELPER
+     */
+    let toastTimeout = null;
+    function showToast(emoji, text) {
+      const box = document.getElementById('toast-box');
+      const msg = document.getElementById('toast-message');
+      msg.innerHTML = `<span class="text-lg">${emoji}</span><span>${text}</span>`;
+
+      box.classList.remove('opacity-0', 'translate-y-4');
+      box.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        box.classList.remove('opacity-100', 'translate-y-0');
+        box.classList.add('opacity-0', 'translate-y-4');
+      }, 3000);
+    }
+
+    /**
+     * 4. INTERACTIVE HANDLERS
+     */
+    function triggerWhistleCelebration() {
+      playRefereeWhistleSound();
+
+      // Shake the cute chibi container
+      const chibi = document.getElementById('chibi-container');
+      chibi.classList.remove('whistle-active');
+      void chibi.offsetWidth; // trigger reflow
+      chibi.classList.add('whistle-active');
+
+      // Burst confetti from center-top
+      spawnConfettiBurst(window.innerWidth / 2, window.innerHeight * 0.35, 75);
+      showToast('📣', 'Tweet-tweeeet! Happy Birthday, Sayang! 💖');
+    }
+
+    function toggleBadgeFlip(element) {
+      element.classList.toggle('flipped');
+      playSparkleChime();
+      if (element.classList.contains('flipped')) {
+        spawnConfettiBurst(window.innerWidth / 2, window.innerHeight * 0.5, 45);
+        showToast('🏆', 'FIFA / AFC Referee 2027 Wish Unlocked!');
+      }
+    }
+
+    function manifest2027Wish() {
+      playSparkleChime();
+      spawnConfettiBurst(window.innerWidth * 0.3, window.innerHeight * 0.5, 50);
+      spawnConfettiBurst(window.innerWidth * 0.7, window.innerHeight * 0.5, 50);
+      showToast('✨', '2027 FIFA / AFC Badge Blessing Sent! ⚽🏆');
+    }
+
+    function flipDecisionCard(cardEl) {
+      cardEl.classList.toggle('flipped');
+      playSparkleChime();
+      if (cardEl.classList.contains('flipped')) {
+        const rect = cardEl.getBoundingClientRect();
+        spawnConfettiBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 35);
+      }
+    }
+
+    function grandFinaleCelebration() {
+      playRefereeWhistleSound();
+      setTimeout(playSparkleChime, 350);
+
+      // Multi-burst fireworks style confetti
+      spawnConfettiBurst(window.innerWidth * 0.25, window.innerHeight * 0.6, 65);
+      setTimeout(() => {
+        spawnConfettiBurst(window.innerWidth * 0.75, window.innerHeight * 0.55, 65);
+      }, 200);
+      setTimeout(() => {
+        spawnConfettiBurst(window.innerWidth * 0.5, window.innerHeight * 0.4, 85);
+      }, 400);
+
+      showToast('🎂', 'Happy Birthday & Good Luck for 2027! ❤️');
+    }
+
+    /**
+     * 5. AMBIENT FLOATING CUTE ELEMENTS ON LOAD
+     */
+    function initAmbientParticles() {
+      const container = document.getElementById('ambient-particles');
+      const icons = ['⚽', '💖', '✨', '🏆', '📣', '💛'];
+      const count = 14;
+
+      for (let i = 0; i < count; i++) {
+        const span = document.createElement('span');
+        span.className = 'floating-particle text-lg sm:text-2xl select-none';
+        span.textContent = icons[i % icons.length];
+        span.style.left = `${Math.random() * 95}%`;
+        span.style.animationDuration = `${12 + Math.random() * 14}s`;
+        span.style.animationDelay = `${-Math.random() * 15}s`;
+        container.appendChild(span);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initAmbientParticles();
+      // Gentle welcome burst after short delay
+      setTimeout(() => {
+        spawnConfettiBurst(window.innerWidth / 2, window.innerHeight * 0.25, 45);
+      }, 600);
+    });
+  </script>
+</body>
+</html>
