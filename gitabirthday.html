@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Birthday, My Favorite Referee! ⚽💖</title>
+  <title>Happy Birthday, My Wife! ⚽💖</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Fredoka for playful cute headings, Nunito for clean friendly body text -->
@@ -136,6 +136,53 @@
       }
     }
 
+    /* Continuous Animated Football Pitch & Running Characters */
+    @keyframes runAcrossPitch {
+      0% { transform: translateX(-140px); }
+      100% { transform: translateX(760px); }
+    }
+    .pitch-runners-track {
+      animation: runAcrossPitch 11s linear infinite;
+    }
+
+    @keyframes runnerBounce {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .runner-bob {
+      animation: runnerBounce 0.42s ease-in-out infinite;
+    }
+    .runner-bob-delayed {
+      animation: runnerBounce 0.42s ease-in-out infinite 0.21s;
+    }
+
+    @keyframes legSwingFront {
+      0%, 100% { transform: rotate(-28deg); }
+      50% { transform: rotate(28deg); }
+    }
+    @keyframes legSwingBack {
+      0%, 100% { transform: rotate(28deg); }
+      50% { transform: rotate(-28deg); }
+    }
+    .leg-front {
+      transform-origin: 0px 0px;
+      animation: legSwingFront 0.42s ease-in-out infinite;
+    }
+    .leg-back {
+      transform-origin: 0px 0px;
+      animation: legSwingBack 0.42s ease-in-out infinite;
+    }
+
+    @keyframes ballDribble {
+      0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+      25% { transform: translate(12px, -9px) rotate(90deg); }
+      50% { transform: translate(24px, 0px) rotate(180deg); }
+      75% { transform: translate(12px, -7px) rotate(270deg); }
+    }
+    .dribble-ball {
+      animation: ballDribble 0.84s ease-in-out infinite;
+    }
+
     /* Confetti canvas overlay */
     #confetti-canvas {
       position: fixed;
@@ -161,7 +208,7 @@
     <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
       <div class="flex items-center gap-2">
         <span class="text-2xl">⚽</span>
-        <span class="font-display font-bold text-pink-600 text-lg tracking-wide">Ref. Birthday Edition</span>
+        <span class="font-display font-bold text-pink-600 text-lg tracking-wide">Happy Birthday, My Wife!</span>
       </div>
       <div class="flex items-center gap-2 sm:gap-3">
         <span class="hidden sm:inline-flex items-center gap-1 text-xs font-bold bg-amber-100 text-amber-800 px-3 py-1 rounded-full border border-amber-300">
@@ -184,19 +231,19 @@
     <section class="text-center pt-4 sm:pt-8">
       <div class="inline-flex items-center gap-2 bg-white/90 border border-pink-200 shadow-sm px-4 py-1.5 rounded-full text-pink-600 font-bold text-xs sm:text-sm mb-5 animate-bounce">
         <span>🎂</span>
-        <span>OFFICIAL MATCHDAY: YOUR BIRTHDAY!</span>
+        <span>OFFICIAL MATCHDAY: MY WIFE'S BIRTHDAY!</span>
         <span>💖</span>
       </div>
 
       <h1 class="text-4xl sm:text-6xl font-bold text-gray-800 leading-tight mb-4">
         Happy Birthday, <br class="sm:hidden" />
         <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500">
-          My Favorite Referee!
+          My Wife!
         </span>
       </h1>
 
       <p class="max-w-xl mx-auto text-gray-600 text-base sm:text-lg leading-relaxed mb-8 px-2">
-        To the strongest, prettiest, and most inspiring woman on and off the pitch. Today the whole stadium cheers for <strong class="text-pink-600">YOU</strong>!
+        To my amazing wife—the strongest, prettiest, and most inspiring female referee on and off the pitch. Today the whole stadium cheers for <strong class="text-pink-600">YOU</strong>!
       </p>
 
       <!-- Cute Animated SVG Chibi Female Referee Character -->
@@ -296,6 +343,159 @@
           <p class="text-xs text-gray-400 mt-2">Turn on sound for a cute referee whistle & confetti!</p>
         </div>
       </div>
+
+      <!-- LIVE ANIMATED MINI STADIUM PITCH: PLAYERS RUNNING & REFEREE WIFE KEEPING UP WITH THE PLAY -->
+      <div class="max-w-2xl mx-auto mt-6">
+        <div class="bg-white/90 backdrop-blur-sm p-3 sm:p-4 rounded-3xl shadow-xl border-2 border-emerald-200">
+          <div class="flex items-center justify-between px-2 pb-2 text-xs font-bold text-emerald-700">
+            <span class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+              LIVE MATCH ACTION
+            </span>
+            <span>Ref. My Wife in Control ⚽💖</span>
+          </div>
+
+          <div class="rounded-2xl overflow-hidden border-2 border-emerald-400 shadow-inner bg-emerald-500 relative">
+            <svg viewBox="0 0 640 210" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg">
+              <!-- Sky & Stadium Crowd Top Strip -->
+              <rect x="0" y="0" width="640" height="58" fill="#e0f2fe" />
+              <!-- Cute Stadium Stands -->
+              <rect x="0" y="34" width="640" height="24" fill="#cbd5e1" />
+              <!-- Mini Cheering Crowd Dots -->
+              <g opacity="0.85">
+                <circle cx="35" cy="42" r="5" fill="#f43f5e" />
+                <circle cx="55" cy="40" r="5" fill="#fbbf24" />
+                <circle cx="75" cy="43" r="5" fill="#ec4899" />
+                <circle cx="110" cy="41" r="5" fill="#3b82f6" />
+                <circle cx="135" cy="42" r="5" fill="#f43f5e" />
+                <circle cx="190" cy="40" r="5" fill="#a855f7" />
+                <circle cx="220" cy="42" r="5" fill="#fbbf24" />
+                <circle cx="290" cy="41" r="5" fill="#f43f5e" />
+                <circle cx="320" cy="40" r="5" fill="#ec4899" />
+                <circle cx="350" cy="42" r="5" fill="#fbbf24" />
+                <circle cx="420" cy="41" r="5" fill="#3b82f6" />
+                <circle cx="460" cy="42" r="5" fill="#f43f5e" />
+                <circle cx="520" cy="40" r="5" fill="#ec4899" />
+                <circle cx="560" cy="42" r="5" fill="#fbbf24" />
+                <circle cx="600" cy="41" r="5" fill="#f43f5e" />
+              </g>
+              <!-- Stadium Birthday Banner -->
+              <rect x="195" y="10" width="250" height="20" rx="10" fill="#f43f5e" />
+              <text x="320" y="24" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle" font-family="sans-serif">
+                🎂 GO MY WIFE! FIFA / AFC 2027 🏆
+              </text>
+
+              <!-- Vibrant Striped Football Grass Pitch -->
+              <rect x="0" y="58" width="640" height="152" fill="#10b981" />
+              <rect x="80" y="58" width="80" height="152" fill="#059669" opacity="0.45" />
+              <rect x="240" y="58" width="80" height="152" fill="#059669" opacity="0.45" />
+              <rect x="400" y="58" width="80" height="152" fill="#059669" opacity="0.45" />
+              <rect x="560" y="58" width="80" height="152" fill="#059669" opacity="0.45" />
+
+              <!-- Pitch White Lines & Center Circle -->
+              <line x1="0" y1="64" x2="640" y2="64" stroke="#ffffff" stroke-width="2.5" opacity="0.85" />
+              <line x1="0" y1="202" x2="640" y2="202" stroke="#ffffff" stroke-width="3" opacity="0.85" />
+              <line x1="320" y1="64" x2="320" y2="202" stroke="#ffffff" stroke-width="2.5" opacity="0.8" />
+              <ellipse cx="320" cy="132" rx="48" ry="26" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.8" />
+
+              <!-- Left & Right Cute Goalposts -->
+              <path d="M4 95 L26 95 L26 165 L4 165" fill="rgba(255,255,255,0.2)" stroke="#ffffff" stroke-width="3" />
+              <path d="M636 95 L614 95 L614 165 L636 165" fill="rgba(255,255,255,0.2)" stroke="#ffffff" stroke-width="3" />
+
+              <!-- CONTINUOUSLY RUNNING GROUP (FEMALE REFEREE WIFE + FOOTBALL PLAYERS + DRIBBLING BALL) -->
+              <g class="pitch-runners-track">
+
+                <!-- 1. CUTE FEMALE REFEREE (MY WIFE) RUNNING IN CONTROL -->
+                <g transform="translate(-55, 118)">
+                  <g class="runner-bob">
+                    <!-- Shadow -->
+                    <ellipse cx="0" cy="48" rx="16" ry="5" fill="rgba(0,0,0,0.22)" />
+                    <!-- Running Legs -->
+                    <g transform="translate(-4, 24)">
+                      <line x1="0" y1="0" x2="0" y2="20" stroke="#fde6d8" stroke-width="5" stroke-linecap="round" class="leg-back" />
+                    </g>
+                    <g transform="translate(4, 24)">
+                      <line x1="0" y1="0" x2="0" y2="20" stroke="#fde6d8" stroke-width="5" stroke-linecap="round" class="leg-front" />
+                    </g>
+                    <!-- Shorts -->
+                    <rect x="-10" y="16" width="20" height="11" rx="3" fill="#111827" />
+                    <!-- Referee Jersey -->
+                    <rect x="-11" y="-4" width="22" height="22" rx="6" fill="#1f2937" />
+                    <line x1="-4" y1="-3" x2="-4" y2="17" stroke="#4b5563" stroke-width="2" />
+                    <line x1="4" y1="-3" x2="4" y2="17" stroke="#4b5563" stroke-width="2" />
+                    <!-- Golden 2027 Badge Dot -->
+                    <circle cx="5" cy="4" r="2.8" fill="#fbbf24" />
+                    <!-- Ponytail Flying Back -->
+                    <path d="M-12 -18 Q-26 -24 -24 -10 Q-20 -4 -11 -12 Z" fill="#3b2f2f" />
+                    <circle cx="-12" cy="-16" r="3" fill="#f43f5e" />
+                    <!-- Head -->
+                    <circle cx="0" cy="-16" r="13" fill="#fde6d8" />
+                    <path d="M-13 -18 C-13 -31, 13 -31, 13 -18 C8 -24, -6 -24, -13 -18 Z" fill="#3b2f2f" />
+                    <!-- Happy Eye & Blush -->
+                    <circle cx="5" cy="-16" r="1.8" fill="#1f2937" />
+                    <circle cx="4" cy="-12" r="2.2" fill="#fda4af" />
+                    <!-- Arm Holding Cute Heart Flag / Whistle -->
+                    <line x1="8" y1="2" x2="22" y2="-10" stroke="#1f2937" stroke-width="4.5" stroke-linecap="round" />
+                    <rect x="19" y="-22" width="11" height="14" rx="2" fill="#facc15" stroke="#eab308" stroke-width="1" />
+                    <text x="24.5" y="-12" font-size="8" text-anchor="middle">💖</text>
+                    <!-- Floating Whistle Music Note -->
+                    <text x="14" y="-28" font-size="11">📣</text>
+                  </g>
+                </g>
+
+                <!-- 2. FOOTBALL PLAYER #1 (DRIBBLING THE BALL) -->
+                <g transform="translate(35, 132)">
+                  <g class="runner-bob-delayed">
+                    <ellipse cx="0" cy="46" rx="15" ry="5" fill="rgba(0,0,0,0.22)" />
+                    <!-- Running Legs -->
+                    <g transform="translate(-4, 22)">
+                      <line x1="0" y1="0" x2="0" y2="19" stroke="#fde6d8" stroke-width="5" stroke-linecap="round" class="leg-front" />
+                    </g>
+                    <g transform="translate(4, 22)">
+                      <line x1="0" y1="0" x2="0" y2="19" stroke="#fde6d8" stroke-width="5" stroke-linecap="round" class="leg-back" />
+                    </g>
+                    <!-- Blue Shorts & Pink/Coral Jersey -->
+                    <rect x="-10" y="14" width="20" height="10" rx="3" fill="#1d4ed8" />
+                    <rect x="-11" y="-5" width="22" height="21" rx="6" fill="#fb7185" />
+                    <!-- Head -->
+                    <circle cx="0" cy="-16" r="12" fill="#fde6d8" />
+                    <path d="M-12 -18 C-12 -30, 12 -30, 12 -18 Z" fill="#1e293b" />
+                    <circle cx="5" cy="-16" r="1.8" fill="#1f2937" />
+                  </g>
+
+                  <!-- BOUNCING DRIBBLED FOOTBALL -->
+                  <g class="dribble-ball" transform="translate(22, 34)">
+                    <circle cx="0" cy="0" r="8.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.5" />
+                    <polygon points="0,-4 3.5,-1.5 2,3 -2,3 -3.5,-1.5" fill="#1e293b" />
+                  </g>
+                </g>
+
+                <!-- 3. FOOTBALL PLAYER #2 (CHALLENGING / RUNNING AHEAD) -->
+                <g transform="translate(105, 114)">
+                  <g class="runner-bob">
+                    <ellipse cx="0" cy="46" rx="15" ry="5" fill="rgba(0,0,0,0.22)" />
+                    <!-- Running Legs -->
+                    <g transform="translate(-4, 22)">
+                      <line x1="0" y1="0" x2="0" y2="19" stroke="#fde6d8" stroke-width="5" stroke-linecap="round" class="leg-back" />
+                    </g>
+                    <g transform="translate(4, 22)">
+                      <line x1="0" y1="0" x2="0" y2="19" stroke="#fde6d8" stroke-width="5" stroke-linecap="round" class="leg-front" />
+                    </g>
+                    <!-- White Shorts & Sky Blue Jersey -->
+                    <rect x="-10" y="14" width="20" height="10" rx="3" fill="#f8fafc" />
+                    <rect x="-11" y="-5" width="22" height="21" rx="6" fill="#38bdf8" />
+                    <!-- Head -->
+                    <circle cx="0" cy="-16" r="12" fill="#fde6d8" />
+                    <path d="M-12 -18 C-12 -30, 12 -30, 12 -18 Z" fill="#78350f" />
+                    <circle cx="5" cy="-16" r="1.8" fill="#1f2937" />
+                  </g>
+                </g>
+
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- 2. OFFICIAL MATCH REPORT (LOVE & BIRTHDAY LETTER) -->
@@ -343,19 +543,19 @@
           <!-- Romantic Message Body -->
           <div class="bg-amber-50/50 border border-amber-100 rounded-2xl p-5 sm:p-6 space-y-4 text-gray-700 leading-relaxed text-sm sm:text-base">
             <p class="font-display font-semibold text-lg text-pink-600">
-              My Dearest Wife & Queen of the Pitch, 💖
+              To My Beloved Wife 💖
             </p>
             <p>
-              Happy Birthday, sayang! Watching you chase your dreams on the football field with so much courage, discipline, and passion makes me the proudest husband in the world. Every sprint, every fitness test, and every match you officiate brings you one step closer to greatness.
+              Happy Birthday, my wife! Watching you chase your dreams on the football field with so much courage, discipline, and passion makes me the proudest husband in the world. Every sprint, every fitness test, and every match you officiate brings you one step closer to greatness.
             </p>
             <p>
-              As you work hard toward your <strong class="text-amber-700 bg-amber-100 px-1.5 py-0.5 rounded">FIFA & AFC Referee License</strong>, my biggest birthday wish for you is that <strong class="text-emerald-700">2027</strong> becomes the year your dream comes true—when you proudly wear that international FIFA / AFC badge on your chest!
+              As you work hard toward your <strong class="text-amber-700 bg-amber-100 px-1.5 py-0.5 rounded">FIFA & AFC Referee License</strong>, my biggest birthday wish for you is that <strong class="text-emerald-700">2027</strong> becomes the year your dream comes true. when you proudly wear that international FIFA / AFC badge on your chest!
             </p>
             <p>
-              No matter what stadium you step into, remember I will always be your #1 fan in the stands, cheering the loudest for you. I love you endlessly!
+              No matter what stadium you step into, remember I will always be your #1 fan in the stands, cheering the loudest for you. I love you endlessly, my wife!
             </p>
             <div class="pt-2 flex items-center justify-between border-t border-amber-200/60 text-xs sm:text-sm font-bold text-gray-500">
-              <span>Signed: Your #1 Supporter ❤️</span>
+              <span>Signed: Your Loving Husband ❤️</span>
               <span>VAR Status: 100% Loved</span>
             </div>
           </div>
@@ -404,7 +604,7 @@
               </div>
 
               <div class="text-center">
-                <p class="font-display font-bold text-base uppercase tracking-wide">Future International Ref</p>
+                <p class="font-display font-bold text-base uppercase tracking-wide">My Wife • Future FIFA/AFC Ref</p>
                 <p class="text-xs font-bold opacity-80 mt-0.5">👆 Tap to inspect back of badge</p>
               </div>
             </div>
@@ -416,7 +616,7 @@
                 2027 Official Wish Sealed!
               </h3>
               <p class="text-sm text-amber-100/90 leading-relaxed mb-4">
-                "May every early morning run, every rulebook study session, and every match lead you straight onto the international AFC & FIFA stage in 2027!"
+                "May every early morning run, every rulebook study session, and every match lead my wonderful wife straight onto the international AFC & FIFA stage in 2027!"
               </p>
               <span class="inline-block bg-amber-400 text-amber-950 font-bold text-xs px-4 py-1.5 rounded-full">
                 ✨ Claimed & Manifested ✨
@@ -555,7 +755,7 @@
       <div class="bg-white/90 backdrop-blur-md rounded-3xl p-8 shadow-xl border border-pink-100 max-w-xl mx-auto">
         <div class="text-4xl mb-3">🎂⚽🏆</div>
         <h3 class="font-display font-bold text-2xl sm:text-3xl text-gray-800 mb-2">
-          Here's to You & 2027!
+          Happy Birthday, My Wife! Here's to 2027!
         </h3>
         <p class="text-gray-600 text-sm sm:text-base mb-6">
           May this new year of your life bring joy, good health, injury-free matches, and your shiny FIFA / AFC badge in 2027.
@@ -567,7 +767,7 @@
           <span>🎉</span> Make a Wish & Celebrate! <span>💖</span>
         </button>
         <p class="text-xs text-gray-400 mt-6">
-          Made with ❤️ exclusively for my favorite referee
+          Made with ❤️ exclusively for my wife
         </p>
       </div>
     </footer>
@@ -813,7 +1013,7 @@
 
       // Burst confetti from center-top
       spawnConfettiBurst(window.innerWidth / 2, window.innerHeight * 0.35, 75);
-      showToast('📣', 'Tweet-tweeeet! Happy Birthday, Sayang! 💖');
+      showToast('📣', 'Tweet-tweeeet! Happy Birthday, My Wife! 💖');
     }
 
     function toggleBadgeFlip(element) {
